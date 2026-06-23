@@ -1,0 +1,34 @@
+---
+import { count, type Whose } from '../cycles';
+import Sign from './Sign.astro';
+
+export interface Call {
+  name: string;
+  cycles?: number;
+  /** wakes another thread, or is woken by one */
+  wakes?: boolean;
+  whose?: Whose;
+  /** what it calls */
+  calls?: Call[];
+  /** on another thread */
+  away?: boolean;
+}
+
+interface Props {
+  calls: Call[];
+}
+---
+
+<ol>
+  {Astro.props.calls.map(({ name, cycles, wakes, whose, calls, away }) => (
+    <li class:list={{ frame: calls && !away, away }}>
+      {cycles !== undefined && (
+        <div class:list={['row', whose]}>
+          <span>{name}{wakes && <i><Sign of="cross" />thread</i>}</span>
+          <span>{count(cycles)}</span>
+        </div>
+      )}
+      {calls && <Astro.self calls={calls} />}
+    </li>
+  ))}
+</ol>

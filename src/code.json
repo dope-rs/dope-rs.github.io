@@ -1,0 +1,12 @@
+{
+  "name": "paper",
+  "type": "light",
+  "colors": { "editor.background": "#f4f0ea", "editor.foreground": "#4a423d" },
+  "tokenColors": [
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#7a6f67" } },
+    { "scope": ["keyword", "storage", "variable.language.self", "constant.language"], "settings": { "foreground": "#7a5230" } },
+    { "scope": ["string", "punctuation.definition.string"], "settings": { "foreground": "#4b6b2a" } },
+    { "scope": ["constant.numeric", "constant.character", "entity.name.type", "support.type"], "settings": { "foreground": "#6b5a1e" } },
+    { "scope": ["entity.name.type.lifetime", "punctuation.definition.lifetime", "entity.name.namespace", "meta.attribute.rust", "punctuation.definition.attribute", "punctuation.brackets.attribute", "keyword.operator", "punctuation"], "settings": { "foreground": "#7a6f67" } }
+  ]
+}

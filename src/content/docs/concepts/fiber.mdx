@@ -1,0 +1,28 @@
+---
+title: Fiber
+description: an async function that never leaves its worker
+---
+
+import { Show } from '../../../components';
+
+An `async fn` that never leaves its worker. A handler is one.
+
+<Show file="examples/examples/events.rs" item="impl Clock" />
+
+## Your own
+
+`#[dope_fiber::fiber]` makes one. It may borrow its arguments.
+
+<Show file="examples/examples/login.rs" item="impl Sid > async fn user" />
+
+A plain `Future` does not compile there.
+
+```text
+error[E0277]: `impl Future<Output = u64>` is not an operation of a fiber
+```
+
+## Several at once
+
+`join` waits for all, `race_ok` for the first that succeeds.
+
+<Show file="examples/examples/dashboard.rs" item="impl Dashboard > async fn load" />

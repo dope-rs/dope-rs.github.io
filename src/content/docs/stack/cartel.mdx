@@ -1,0 +1,36 @@
+---
+title: cartel
+description: typed queries for PostgreSQL, Redis and SQLite
+---
+
+import { Show } from '../../../components';
+
+`cartel` speaks to PostgreSQL, Redis and SQLite.
+
+## Queries
+
+A table is a struct, and a query is a function.
+
+<Show file="examples/examples/postgres.rs" item={['struct Todo', 'impl Todo']} />
+
+`run` sends it.
+
+<Show file="examples/examples/postgres.rs" item="impl Todos > async fn list" />
+
+SQLite reads the same: `sqlite::Table`, `sqlite::queries`. Statements are judged at the start, not at the first request.
+
+## Transactions
+
+A transaction runs the same queries. Without `commit`, nothing stays.
+
+<Show file="examples/examples/transaction.rs" item="impl Cinema > async fn book" />
+
+## Redis
+
+Commands keep their own names. `multi` sends several as one, and each answer has its type.
+
+<Show file="examples/examples/redis.rs" item={['const KEY', 'struct Score', 'struct Added', 'impl Ranking > async fn add']} />
+
+## Reference
+
+[cartel-pg](https://docs.rs/cartel-pg) · [cartel-redis](https://docs.rs/cartel-redis) · [cartel-sqlite](https://docs.rs/cartel-sqlite) · [GitHub](https://github.com/dope-rs/cartel)

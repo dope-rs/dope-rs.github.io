@@ -1,0 +1,44 @@
+---
+title: sark
+description: a server is a struct, its routes are an impl
+---
+
+import { Show } from '../../../components';
+
+> **삵**: leopard cat
+
+A server is a struct, and its routes are an `impl`.
+
+An argument is a type: a part of the path, a query, a body.
+
+<Show file="examples/examples/routes.rs" item={['struct Plan', 'impl Savings']} />
+
+## Errors
+
+An error is an answer with a status.
+
+<Show file="examples/examples/errors.rs" item="impl Math > fn divide" />
+
+## Layers
+
+A layer runs before the handler and gives it a value.
+
+<Show file="examples/examples/login.rs" item={['impl Account > async fn user', 'impl Account > fn me']} />
+
+## WebSocket
+
+<Show file="examples/examples/websocket.rs" item="impl Echo" />
+
+## gRPC
+
+HTTP routes and gRPC methods stand in one `impl`.
+
+<Show file="examples/examples/catalog.rs" item={['impl Catalog > async fn show', 'impl Catalog > async fn get']} />
+
+A method may stream both ways.
+
+<Show file="examples/examples/grpc.rs" item="impl Greeter > async fn greet" />
+
+## Reference
+
+[sark](https://docs.rs/sark) · [sark-fiber](https://docs.rs/sark-fiber) · [sark-client](https://docs.rs/sark-client) · [sark-grpc](https://docs.rs/sark-grpc) · [GitHub](https://github.com/dope-rs/sark)

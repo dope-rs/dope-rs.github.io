@@ -1,0 +1,24 @@
+---
+title: Introduction
+description: one thing, done properly, and never twice
+---
+
+import { Pair } from '../../../components';
+
+One thing, done properly, and never twice.
+
+## Thread-per-core
+
+To scale, add a core. Most requests never need another thread, so they do not pay for `Send`, `Arc` and atomics.
+
+## Lifetimes
+
+Within one thread, bytes are lent, not copied.
+
+## Types
+
+You waited for the compiler, so let it do the work. What a type says is not checked again.
+
+<Pair no={{ file: 'data/twice.rs', item: ['struct Order', 'impl Site > fn quote'] }} yes={{ file: 'data/once.rs', item: ['use o3::proof', 'struct Order', 'impl Site > fn quote'] }} />
+
+Made for Linux and `io_uring`. `kqueue` is for development on a Mac.

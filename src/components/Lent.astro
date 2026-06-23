@@ -1,0 +1,51 @@
+---
+const body = '{"title":"hello"}';
+const lent = 'hello';
+const cell = 40;
+const start = body.indexOf(lent) * cell;
+const width = lent.length * cell;
+const middle = start + width / 2;
+---
+
+<svg class="not-content" viewBox={`-1 -1 ${body.length * cell + 2} 152`} role="img" aria-label={`the bytes that came in, ${body}; note.title points to ${lent} among them`}>
+  <rect class="lent" x={start} width={width} height="52" />
+  {[...body].map((byte, i) => (
+    <g>
+      <rect class="cell" x={i * cell} width={cell} height="52" />
+      <text x={(i + 0.5) * cell} y="34">{byte}</text>
+    </g>
+  ))}
+  <path d={`M${start + 2} 62v8h${width - 4}v-8M${middle} 114V74m-7 9 7-9 7 9`} />
+  <text class="name" x={middle} y="142">note.title</text>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    margin-block: 1.8rem;
+    font: 24px var(--font-mono);
+    fill: var(--sl-color-white);
+    text-anchor: middle;
+  }
+
+  .cell {
+    fill: none;
+    stroke: var(--sl-color-gray-5);
+  }
+
+  .lent { fill: var(--sl-color-accent-low); }
+
+  path {
+    fill: none;
+    stroke: var(--sl-color-text-accent);
+    stroke-width: 2;
+  }
+
+  .name {
+    font-weight: 600;
+    fill: var(--sl-color-text-accent);
+  }
+</style>

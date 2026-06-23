@@ -1,0 +1,6 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import { read, type Place } from '../source';
+---
+
+<Code code={read(Astro.props as Place)} lang="rust" frame="none" />

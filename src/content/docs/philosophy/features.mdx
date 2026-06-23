@@ -1,0 +1,40 @@
+---
+title: Features
+description: what you get
+---
+
+import { Show } from '../../../components';
+
+## One server, every protocol
+
+The same routes answer HTTP/1, HTTP/2 and HTTP/3. WebSocket and gRPC are routes too.
+
+<Show file="data/doors.rs" from="#[derive(sark::Server)]" to="impl Site" />
+
+An answer over HTTPS names HTTP/3 in `alt-svc`, so a browser finds it.
+
+## A wrong query does not compile
+
+```text
+error[E0609]: no field `idd` on type `&User`
+  --> src/main.rs:33:43
+   |
+33 |         Self::select().filter(|user| user.idd == id)
+   |                                           ^^^ unknown field
+```
+
+## Nor does a wrong template
+
+```text
+error[E0609]: no field `nam` on type `User`
+  --> src/main.rs:20:10
+   |
+20 | #[derive(tent::Template)]
+   |          ^^^^^^^^^^^^^^ unknown field
+```
+
+## Async without `Send`
+
+An `Rc` may live across an `.await`.
+
+<Show file="data/show.rs" item="impl Users > async fn held" />

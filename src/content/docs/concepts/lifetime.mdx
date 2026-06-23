@@ -1,0 +1,33 @@
+---
+title: Lifetime
+description: lent, not copied
+---
+
+import { Lifetime, Lent, Show } from '../../../components';
+
+What a handler borrows belongs to its worker, its request or a message.
+
+<Lifetime />
+
+## A request
+
+`title` points into the bytes that came in. It is there until the request ends, across every `.await`.
+
+<Lent />
+
+<Show file="data/note.rs" item={['struct Note', 'impl Site > async fn note']} />
+
+A text with an escape, such as `\n` or `\"`, cannot be lent: `&str` answers it with a 422. `String` takes it.
+
+## A message
+
+A WebSocket message is lent until the next one.
+
+```text
+13 |         let first = inbox.receive().await?;
+   |                                     ----- first mutable borrow occurs here
+14 |         let second = inbox.receive().await?;
+   |                                      ^^^^^ second mutable borrow occurs here
+```
+
+`.into_owned()` keeps it.

@@ -1,0 +1,50 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import { read, type Place } from '../source';
+import Sign from './Sign.astro';
+
+interface Props {
+  no: Place;
+  yes: Place;
+}
+
+const code = (place: Place) => read(place).replace(/^ +/gm, (indent) => ' '.repeat(indent.length / 2));
+const { no, yes } = Astro.props;
+---
+
+<div class="pair not-content">
+  <figure><Code code={code(no)} lang="rust" frame="none" /><Sign of="no" /></figure>
+  <figure class="ours"><Code code={code(yes)} lang="rust" frame="none" /><Sign of="yes" /></figure>
+</div>
+
+<style>
+  .pair {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  figure {
+    position: relative;
+    display: grid;
+    margin: 0;
+    --ec-codeFontSize: 0.7rem;
+    --ec-codeLineHeight: 1.65;
+  }
+
+  figure > :global(.sign) {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--sl-color-text-accent);
+  }
+
+  .ours > :global(.sign) { color: var(--sl-color-white); }
+  figure :global(.copy) { display: none; }
+  figure :global(.expressive-code), figure :global(.expressive-code figure), figure :global(pre) { height: 100%; }
+
+  @media (min-width: 60rem) {
+    .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+</style>

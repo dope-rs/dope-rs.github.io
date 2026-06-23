@@ -1,0 +1,29 @@
+---
+title: dope
+description: one process, one worker per core
+---
+
+import { Show } from '../../../components';
+
+`dope` is the runtime. It runs any program, not only a server.
+
+## A program
+
+A service gets its resources, runs, and ends.
+
+<Show file="examples/examples/get.rs" item={['struct Get', 'impl Get', 'fn main']} />
+
+## Crates
+
+| | |
+| --- | --- |
+| `dope` | rings, files, sockets, timers |
+| `dope-runtime` | processes and workers |
+| `dope-fiber` | [async functions](/concepts/fiber/) |
+| `dope-tls`, `dope-quic`, `dope-dns` | TLS, QUIC, DNS |
+
+Most programs need only `dope-fiber`. A server needs [sark](/stack/sark/) and `sark-fiber`.
+
+## Reference
+
+[dope](https://docs.rs/dope) · [dope-fiber](https://docs.rs/dope-fiber) · [GitHub](https://github.com/dope-rs/dope)

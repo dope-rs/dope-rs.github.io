@@ -1,0 +1,31 @@
+---
+title: o3
+description: proofs, memory and bytes under every layer
+---
+
+import { Show } from '../../../components';
+
+`o3` holds the proofs that every other layer builds on.
+
+## Layers
+
+| | |
+| --- | --- |
+| `proof` | what a value alone proves: range, width, capacity, region |
+| `store` | what memory must keep true: layout, slot, vector |
+| `claim` | duties done exactly once |
+| `data` | bytes, queue, map, set |
+
+## Bytes written in place
+
+The size stands before the text, but is known only after it. `hold` keeps its place.
+
+<Show file="o3/README.md" item="fn message" />
+
+## Bound to one thread
+
+`Inborn` is not `Send`. A type that holds it stays on its worker.
+
+## Reference
+
+[o3](https://docs.rs/o3) · [GitHub](https://github.com/dope-rs/o3)

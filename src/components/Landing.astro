@@ -1,0 +1,131 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import KuangSeal from '../assets/kuang-seal.svg';
+import '../styles/landing.css';
+import { kernel, processor, taker, versions, type Side } from '../cycles';
+import { read, type Place } from '../source';
+import Calls, { type Call } from './Calls.astro';
+import Sign from './Sign.astro';
+import Way from './Way.astro';
+
+const code = (place: Place) => read(place).replace(/^ +/gm, (indent) => ' '.repeat(indent.length / 2));
+
+/** the `.await` that the bar is the cost of: the column of its middle, and its line from below */
+function wait(code: string) {
+  const lines = code.split('\n').reverse();
+  const row = lines.findIndex((line) => line.includes('.await'));
+  if (row < 0) throw new Error('no .await in the code of the page');
+  return `--row: ${row}; --column: ${lines[row].indexOf('.await') + 3}`;
+}
+
+/** the calls of a side, with every step of its cycles once */
+function tree(side: Side, build: (of: (key: string, name: string, more?: Partial<Call>) => Call) => Call[]) {
+  const { take, done } = taker(side);
+  const calls = build((key, name, more) => ({ name, ...take(key), away: false, ...more }));
+  done();
+  return calls;
+}
+
+const thread = { wakes: true };
+const sides: { side: Side; name: string; code: string; calls: Call[] }[] = [
+  {
+    side: 'sqlx-sqlite',
+    name: `sqlx ${versions.sqlx} + SQLite ${versions['SQLite in sqlx']}`,
+    code: code({ file: 'data/sqlx.rs', item: ['struct User', 'async fn show'] }),
+    calls: tree('sqlx-sqlite', (of) => [
+      of('call', 'fetch_one', {
+        calls: [
+          of('pool', 'Pool::acquire'),
+          of('wake', 'flume::send', thread),
+          {
+            name: '',
+            away: true,
+            calls: [
+              of('iter', 'ExecuteIter::next'),
+              of('files', 'sqlite3_step, fcntl'),
+              of('engine', 'sqlite3_step, value_dup'),
+              of('answer', 'oneshot::send', thread),
+            ],
+          },
+          of('row', 'try_get'),
+          of('free', 'sqlite3_value_free'),
+        ],
+      }),
+      of('park', 'epoll_pwait'),
+      of('sleep', 'thread::park', thread),
+    ]),
+  },
+  {
+    side: 'cartel-sqlite',
+    name: `cartel ${versions['cartel-sqlite']} + SQLite ${versions['SQLite in cartel']}`,
+    code: code({ file: 'data/show.rs', item: ['struct User', 'impl User', 'impl Users > async fn show'] }),
+    calls: tree('cartel-sqlite', (of) => [
+      of('run', 'Run::poll', {
+        calls: [
+          of('link', 'Link::start'),
+          of('clock', 'clock_gettime'),
+          of('files', 'sqlite3_step, fcntl'),
+          of('engine', 'sqlite3_step, column'),
+          of('row', 'Own<User>::row'),
+        ],
+      }),
+    ]),
+  },
+];
+
+/** what stands on what: the columns that a layer covers */
+const stack = [
+  ['cartel', '1 / 2', 'Typed queries for PostgreSQL, Redis and SQLite'],
+  ['sark', '2 / 4', 'HTTP/1, HTTP/2, HTTP/3, WebSocket and gRPC'],
+  ['dope', '1 / 3', 'One worker per core, one ring per worker'],
+  ['tent', '3 / 4', 'HTML, compiled'],
+  ['o3', '1 / 4', 'Ranges, memory and bytes, checked once'],
+];
+---
+
+<div class="landing">
+  <section class="hero-x">
+    <KuangSeal class="kanji-seal" role="img" aria-label="狂 — wild, in seal script" />
+    <h1><span class="strike">Zero cost</span> abstractions</h1>
+    <p class="what">Rust servers, one worker for each core</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/philosophy/start/">Get started</a>
+      <a class="btn" href="https://github.com/dope-rs">GitHub <Sign of="right" /></a>
+    </div>
+  </section>
+
+  <section class="thesis">
+    <h2>One query, in cycles</h2>
+    <div class="lower">
+      {sides.map(({ side, name, code, calls }) => (
+        <div class="col">
+          <header>
+            <span class="env">{name}</span>
+            <div class="call" style={wait(code)}><Code code={code} lang="rust" frame="none" /><i class="line" /></div>
+          </header>
+          <Way side={side} />
+          <div class="trace"><Calls calls={calls} /></div>
+        </div>
+      ))}
+    </div>
+    <p class="made">one core · {processor} · {kernel}</p>
+  </section>
+
+  <section class="stack">
+    <h2>Stack</h2>
+    <div class="layers">
+      {stack.map(([name, column, does]) => (
+        <a href={`/stack/${name}/`} style={`grid-column: ${column}`}>
+          <b>{name}</b>
+          <span>{does}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing">
+    <p class="note">
+      MIT License, 2026 <a href="https://github.com/dope-rs">@dope-rs</a>
+    </p>
+  </section>
+</div>

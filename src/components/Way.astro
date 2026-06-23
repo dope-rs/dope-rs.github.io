@@ -1,0 +1,151 @@
+---
+import { count, spent, sum, taker, type Side } from '../cycles';
+
+interface Props {
+  side: Side;
+}
+
+/** the name of the library, and blocks of work: each on one thread, of one colour */
+const plans: Record<Side, [string, string[][]]> = {
+  'sqlx-sqlite': ['sqlx', [['call', 'pool', 'wake'], ['sleep', 'iter'], ['files', 'engine'], ['answer'], ['free'], ['row', 'park']]],
+  'cartel-sqlite': ['cartel', [['run', 'link', 'clock'], ['files', 'engine'], ['row']]],
+};
+
+/** one scale for both sides */
+const scale = Math.max(...(Object.keys(plans) as Side[]).map((side) => spent(side)));
+const part = (cycles: number) => `${(cycles / scale) * 100}%`;
+
+const { side } = Astro.props;
+const [name, plan] = plans[side];
+const { take, done } = taker(side);
+let at = 0;
+const blocks = plan.map((keys) => {
+  const steps = keys.map(take);
+  const [{ whose, away }] = steps;
+  if (steps.some((step) => step.whose !== whose || step.away !== away)) throw new Error(`${side}: ${keys} is not one block`);
+  const block = { whose, away, start: at, cycles: sum(steps) };
+  at += block.cycles;
+  return block;
+});
+done();
+
+const crossings = blocks.slice(1).filter((block, i) => block.away !== blocks[i].away);
+const library = count(spent(side, 'library'));
+const sqlite = count(spent(side, 'sqlite'));
+const threads = crossings.length ? `two threads, ${crossings.length} crossings` : 'one thread';
+---
+
+<div class="way" role="img" aria-label={`${name}: ${library} cycles, and ${sqlite} in SQLite, on ${threads}`}>
+  <div class:list={['lanes', { two: crossings.length }]}>
+    {blocks.map(({ whose, away, start, cycles }) => (
+      <i class:list={[whose, { away }]} style={`left: ${part(start)}; width: ${part(cycles)}`} />
+    ))}
+    {crossings.map(({ away, start }) => <i class:list={['cross', away ? 'down' : 'up']} style={`left: ${part(start)}`} />)}
+    {crossings.slice(0, 1).map(({ start }) => (
+      <>
+        <span style={`left: ${part(start)}`}>caller's thread</span>
+        <span class="under" style={`left: ${part(start)}`}>SQLite's thread</span>
+      </>
+    ))}
+  </div>
+  <p>
+    <span class="library">{name} <b>{library}</b></span>
+    <span class="sqlite">SQLite <b>{sqlite}</b></span>
+  </p>
+</div>
+
+<style>
+  .way {
+    --bar: 1.5rem;
+    --gap: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 1.1rem 1rem 0.2rem;
+    font: 0.66rem/1.4 var(--font-mono);
+    color: var(--sl-color-gray-3);
+  }
+
+  .way * { margin: 0; }
+
+  .library { --whose: var(--library); }
+  .sqlite { --whose: var(--sqlite); }
+
+  .lanes {
+    position: relative;
+    height: var(--bar);
+  }
+
+  .lanes.two { height: calc(2 * var(--bar) + var(--gap) + 1.2rem); }
+
+  .lanes i {
+    position: absolute;
+    top: 0;
+    min-width: 1px;
+    height: var(--bar);
+    background: var(--whose);
+  }
+
+  .lanes .away { top: calc(var(--bar) + var(--gap)); }
+
+  .lanes span {
+    position: absolute;
+    top: 0;
+    padding-left: 0.6rem;
+    line-height: var(--bar);
+  }
+
+  .lanes .under {
+    top: calc(2 * var(--bar) + var(--gap) + 0.25rem);
+    padding: 0;
+    line-height: 1.4;
+  }
+
+  .lanes .cross {
+    top: var(--bar);
+    width: 2px;
+    height: var(--gap);
+    translate: -1px 0;
+    background: var(--sl-color-text-accent);
+  }
+
+  .cross::after {
+    content: '';
+    position: absolute;
+    left: -2.5px;
+    width: 7px;
+    height: 7px;
+    border: solid var(--sl-color-text-accent);
+    border-width: 0 2px 2px 0;
+  }
+
+  .down::after { bottom: 1px; transform: rotate(45deg); }
+  .up::after { top: 1px; transform: rotate(225deg); }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.2rem;
+    font-size: 0.73rem;
+    color: var(--sl-color-white);
+  }
+
+  p b { font-size: 1.15rem; }
+  p .sqlite { color: var(--sqlite); }
+
+  p span::before {
+    content: '';
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.4em;
+    background: var(--whose);
+  }
+
+  @media (max-width: 26rem) {
+    p { flex-direction: column; }
+  }
+</style>

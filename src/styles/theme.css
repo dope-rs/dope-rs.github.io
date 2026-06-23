@@ -1,0 +1,162 @@
+/* ───────────────────────────────────────────────────────────────
+   dope-rs — minimal white, typography-first, academic.
+   One ink-red accent (狂). Everything else is paper and ink.
+   ─────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('../assets/fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Signs;
+  src: url('../assets/fonts/signs.woff2') format('woff2');
+  unicode-range: U+C0B5;
+}
+
+:root {
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua',
+    Georgia, 'Times New Roman', serif;
+  --font-sans: Signs, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif, 'JetBrains Mono';
+  --font-mono: Signs, 'JetBrains Mono', ui-monospace, monospace;
+
+  --sqlite: #3d5f82;
+  --sqlite-low: #e1e9f1;
+  --library: #b3a28f;
+
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-line-height: 1.6;
+  --sl-text-code: 0.9em;
+
+  --sl-color-accent-low: #f3dcdc;
+  --sl-color-accent: #b21f24;
+  --sl-color-accent-high: #7c1418;
+
+  --sl-color-white: #16110f;
+  --sl-color-gray-1: #2a2421;
+  --sl-color-gray-2: #4a423d;
+  --sl-color-gray-3: #6f655d;
+  --sl-color-gray-4: #938880;
+  --sl-color-gray-5: #c9c0b7;
+  --sl-color-gray-6: #ece6df;
+  --sl-color-gray-7: #f4f0ea;
+  --sl-color-black: #fbfaf8;
+
+  --sl-color-bg: #fbfaf8;
+  --sl-color-bg-nav: #fbfaf8;
+  --sl-color-bg-sidebar: #fbfaf8;
+  --sl-color-text-accent: #b21f24;
+  --sl-color-hairline-shade: #ece6df;
+}
+
+.site-title {
+  font-family: var(--font-mono);
+}
+
+h1#_top {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.sl-markdown-content h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+}
+
+.sl-markdown-content h3 {
+  font-size: 1.15rem;
+}
+
+.sl-markdown-content th {
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.sl-markdown-content :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content td code { overflow-wrap: normal; }
+
+.sl-markdown-content li::marker {
+  color: var(--sl-color-text-accent);
+}
+
+@media (max-width: 36rem) {
+  .expressive-code .ec-line {
+    --compact-indent: calc(var(--ecIndent, 0ch) / 2);
+  }
+
+  .expressive-code pre.wrap .ec-line .code {
+    --ecIndent: var(--compact-indent);
+    min-width: 0;
+  }
+
+  .expressive-code .indent {
+    display: inline-block;
+    width: var(--ecIndent);
+  }
+}
+
+.social-icons::after { display: none; }
+
+pre, code, .landing { font-variant-ligatures: none; }
+
+.sl-markdown-content .sl-heading-wrapper {
+  --sl-anchor-icon-size: 0.6em;
+  --sl-anchor-icon-gap: 0.5em;
+}
+
+.sl-markdown-content .sl-anchor-link { opacity: 0; }
+
+.sl-markdown-content :is(.sl-heading-wrapper:hover .sl-anchor-link, .sl-anchor-link:focus-visible) { opacity: 1; }
+
+/* an error is there to be read */
+.expressive-code .frame:has(pre[data-language='text']) .copy { display: none; }
+
+/* the button stands beside the first two lines */
+.expressive-code .frame:has(.copy) .ec-line:nth-child(2) .code { padding-inline-end: 2.6rem; }
+
+.expressive-code .copy button {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.pagination-links {
+  border-top: 1px solid var(--sl-color-hairline-shade);
+  padding-top: 1rem;
+}
+
+.pagination-links a {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.pagination-links a > span { font-size: 0; }
+.pagination-links .link-title { font-size: 1rem; }
+.pagination-links svg { font-size: 1rem !important; }
+.pagination-links a:hover .link-title { color: var(--sl-color-text-accent); }
+
+/* a page without "On this page" begins where the others do */
+@media (min-width: 72rem) {
+  [data-has-sidebar]:not([data-has-toc]) .main-pane {
+    --sl-content-margin-inline: auto 0;
+    width: calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2);
+  }
+
+  :root[data-has-sidebar]:not([data-has-toc]) { --__toc-width: var(--sl-sidebar-width); }
+}

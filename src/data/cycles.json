@@ -1,0 +1,215 @@
+{
+ "about": {
+  "unit": "cycles of processor time for one query, all threads of the program together, median",
+  "processor": "Neoverse V3",
+  "kernel": "Linux 6.18",
+  "versions": {
+   "sqlx": "0.9.1",
+   "tokio": "1.55.0",
+   "cartel-sqlite": "0.54.0",
+   "dope": "0.85.0",
+   "SQLite in sqlx": "3.54.1",
+   "SQLite in cartel": "3.55.0",
+   "Rust": "1.100.0"
+  },
+  "query": "SELECT id, name, email FROM users WHERE id = ?",
+  "notes": [
+   "one row of 1,000 by its key, one query at a time, one core of an idle machine, warmed up, cargo build --release",
+   "sqlx: the pool of its README, query_as, fetch_one, tokio current_thread",
+   "SQLite: each crate brings its own, journal and cache as each crate leaves them",
+   "shares of the lines are samples of perf; the sums were counted without perf",
+   "whose: SQLite's if a function of SQLite is among the callers, else the library's; away: on the thread of SQLite"
+  ]
+ },
+ "columns": {
+  "sqlx-sqlite": {
+   "whole": 40180,
+   "user": 15863,
+   "kernel": 24317,
+   "rounds": [
+    39876,
+    40113,
+    40180,
+    40517,
+    41020
+   ],
+   "spread": [
+    39468,
+    41821
+   ],
+   "lines": [
+    {
+     "key": "files",
+     "what": "SQLite: lock, look at and unlock the file",
+     "whose": "sqlite",
+     "away": true,
+     "user": 1020,
+     "kernel": 7782,
+     "cycles": 8802
+    },
+    {
+     "key": "sleep",
+     "what": "the thread of SQLite waits for its next command",
+     "whose": "library",
+     "away": true,
+     "user": 2030,
+     "kernel": 5626,
+     "cycles": 7656
+    },
+    {
+     "key": "wake",
+     "what": "wake the thread of SQLite",
+     "whose": "library",
+     "away": false,
+     "user": 1008,
+     "kernel": 4764,
+     "cycles": 5772
+    },
+    {
+     "key": "park",
+     "what": "tokio: run the task that is ready, else wait",
+     "whose": "library",
+     "away": false,
+     "user": 1751,
+     "kernel": 3742,
+     "cycles": 5493
+    },
+    {
+     "key": "pool",
+     "what": "take a connection from the pool and give it back",
+     "whose": "library",
+     "away": false,
+     "user": 2783,
+     "kernel": 26,
+     "cycles": 2809
+    },
+    {
+     "key": "engine",
+     "what": "SQLite: bind, run, reset, copy the values",
+     "whose": "sqlite",
+     "away": true,
+     "user": 2506,
+     "kernel": 294,
+     "cycles": 2800
+    },
+    {
+     "key": "call",
+     "what": "build and poll the future of the query",
+     "whose": "library",
+     "away": false,
+     "user": 2596,
+     "kernel": 57,
+     "cycles": 2653
+    },
+    {
+     "key": "answer",
+     "what": "the thread of SQLite wakes the caller",
+     "whose": "library",
+     "away": true,
+     "user": 731,
+     "kernel": 1712,
+     "cycles": 2443
+    },
+    {
+     "key": "row",
+     "what": "read the fields by name",
+     "whose": "library",
+     "away": false,
+     "user": 428,
+     "kernel": 304,
+     "cycles": 732
+    },
+    {
+     "key": "iter",
+     "what": "find the prepared statement, bind, make the row",
+     "whose": "library",
+     "away": true,
+     "user": 528,
+     "kernel": 3,
+     "cycles": 531
+    },
+    {
+     "key": "free",
+     "what": "SQLite: read and free the copied values",
+     "whose": "sqlite",
+     "away": false,
+     "user": 482,
+     "kernel": 7,
+     "cycles": 489
+    }
+   ]
+  },
+  "cartel-sqlite": {
+   "whole": 10245,
+   "user": 1960,
+   "kernel": 8285,
+   "rounds": [
+    10170,
+    10172,
+    10245,
+    10251,
+    10274
+   ],
+   "spread": [
+    10099,
+    11668
+   ],
+   "lines": [
+    {
+     "key": "files",
+     "what": "SQLite: lock, look at and unlock the file",
+     "whose": "sqlite",
+     "away": false,
+     "user": 773,
+     "kernel": 8227,
+     "cycles": 9000
+    },
+    {
+     "key": "engine",
+     "what": "SQLite: bind, run, reset, read the values",
+     "whose": "sqlite",
+     "away": false,
+     "user": 795,
+     "kernel": 34,
+     "cycles": 829
+    },
+    {
+     "key": "run",
+     "what": "stand in line for the connection, poll the query",
+     "whose": "library",
+     "away": false,
+     "user": 237,
+     "kernel": 4,
+     "cycles": 241
+    },
+    {
+     "key": "clock",
+     "what": "read the clock: how long may it run?",
+     "whose": "library",
+     "away": false,
+     "user": 55,
+     "kernel": 15,
+     "cycles": 70
+    },
+    {
+     "key": "link",
+     "what": "take the prepared statement and put it back",
+     "whose": "library",
+     "away": false,
+     "user": 52,
+     "kernel": 5,
+     "cycles": 57
+    },
+    {
+     "key": "row",
+     "what": "read the row into the struct",
+     "whose": "library",
+     "away": false,
+     "user": 48,
+     "kernel": 0,
+     "cycles": 48
+    }
+   ]
+  }
+ }
+}

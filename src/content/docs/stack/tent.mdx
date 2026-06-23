@@ -1,0 +1,33 @@
+---
+title: tent
+description: HTML, compiled
+---
+
+import { Flow, Show } from '../../../components';
+
+`tent` turns HTML templates into Rust when the program is compiled.
+
+<Flow steps={[['template', 'text'], ['derive(Template)', 'compile time'], ['Rust', 'plain writes'], ['bytes', 'in the answer']]} hot={1} />
+
+## A template
+
+Depth is nesting. A line with `-` is Rust.
+
+<Show file="data/page.rs" item="struct Page" />
+
+| | |
+| --- | --- |
+| `section #town .card` | element, id, class |
+| `title=(name)` | attribute |
+| `checked?(done)` | attribute, only if it holds |
+| `(name)` | value, escaped for its place |
+| `!{html}` | value as it is |
+| `- for`, `- if`, `- match` | Rust |
+
+## In a handler
+
+<Show file="data/page.rs" item="impl Site" />
+
+## Reference
+
+[tent](https://docs.rs/tent) · [GitHub](https://github.com/dope-rs/tent)

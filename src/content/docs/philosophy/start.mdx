@@ -1,0 +1,32 @@
+---
+title: Quick start
+description: a server in one file
+tableOfContents: false
+---
+
+import { Show } from '../../../components';
+
+```sh frame="none"
+cargo new hello && cd hello
+cargo add sark sark-fiber
+```
+
+<Show file="data/hello.rs" from="use fiber::run;" to="fn main" />
+
+```sh frame="none"
+cargo run
+```
+
+```text
+INFO [main] listening on http://127.0.0.1:8080 (8 workers, 32768 connections each)
+```
+
+Then, in another terminal:
+
+```sh frame="none"
+curl http://127.0.0.1:8080/you
+```
+
+Needs Rust 1.100 and Linux 6.17. For development, a Mac will do.
+
+Until 1.0 a new version may break your code.

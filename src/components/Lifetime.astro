@@ -1,0 +1,35 @@
+---
+const rows: [string, [number, number][]][] = [
+  ['worker', [[0, 700]]],
+  ['request', [[20, 190], [250, 130], [420, 250]]],
+  ['message', [[40, 40], [96, 60], [270, 34], [440, 50], [506, 36], [560, 84]]],
+];
+---
+
+<svg class="not-content" viewBox="0 0 824 126" role="img" aria-label="a worker lives longest, a request for a part of it, a message for a part of its request">
+  {rows.map(([name, spans], i) => (
+    <g class={name} transform={`translate(0 ${i * 42})`}>
+      <text x="0" y="24">{name}</text>
+      {spans.map(([x, width]) => <rect x={124 + x} y="4" width={width} height="30" rx="6" />)}
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: 2rem;
+    font: 14px var(--font-mono);
+    fill: var(--sl-color-white);
+  }
+
+  @media (max-width: 36rem) {
+    svg { font-size: 26px; }
+  }
+
+  rect { fill: var(--sl-color-gray-5); }
+  .request rect { fill: var(--sl-color-gray-3); }
+  .message rect { fill: var(--sl-color-text-accent); }
+</style>

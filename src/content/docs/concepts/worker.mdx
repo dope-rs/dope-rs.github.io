@@ -1,0 +1,15 @@
+---
+title: Worker
+description: one core, one thread, one worker
+tableOfContents: false
+---
+
+import { Cores, Show } from '../../../components';
+
+One core, one thread, one worker. What it holds is its own, so a counter is a plain `Cell`.
+
+<Cores />
+
+<Show file="examples/examples/state.rs" item={['struct Counter', 'impl Counter']} />
+
+Four workers are four counters, and four database pools. To share one, use an `Arc`.

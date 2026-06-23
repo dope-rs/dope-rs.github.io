@@ -1,0 +1,28 @@
+---
+interface Props {
+  of: 'right' | 'cross' | 'yes' | 'no';
+}
+
+const paths = {
+  right: 'M2 8h11M9 4l4 4-4 4',
+  cross: 'M5 13V3M2 6l3-3 3 3M11 3v10M8 10l3 3 3-3',
+  yes: 'M3 8.5 6.5 12 13 4.5',
+  no: 'M4 4l8 8M12 4l-8 8',
+};
+---
+
+<svg class="sign" viewBox="0 0 16 16" aria-hidden="true"><path d={paths[Astro.props.of]} /></svg>
+
+<style>
+  .sign {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.12em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
